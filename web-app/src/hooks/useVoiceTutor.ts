@@ -299,7 +299,7 @@ export function useVoiceTutor({
         const resolvedLang: 'en-IN' | 'hi-IN' =
           langPref === 'hi-IN' || (langPref === 'auto' && hasDevanagari(text)) ? 'hi-IN' : 'en-IN';
         setActiveTtsSource('sarvam');
-        setVoiceLabel(resolvedLang === 'hi-IN' ? 'Bulbul v4 (HI)' : 'Bulbul v4 (EN)');
+        setVoiceLabel(resolvedLang === 'hi-IN' ? 'Bulbul v3 (HI)' : 'Bulbul v3 (EN)');
 
         sarvamTts({
           text,
@@ -336,7 +336,7 @@ export function useVoiceTutor({
     ]
   );
 
-  /** Records student mic via MediaRecorder (audio/webm) for Sarvam Saaras v4 pipeline. */
+  /** Records student mic via MediaRecorder (audio/webm) for Sarvam Saaras v3 pipeline. */
   const startRecording = useCallback(
     async (onAudioReady: (blob: Blob) => void) => {
       // Immediate barge-in: pause HTMLAudioElement & cancel Web Speech before recording

@@ -148,7 +148,7 @@ export function LivingLessonOverlay({
     [voice, buildGroundedLesson, imageDataUrl, apiUrl, health.online]
   );
 
-  /** Combined low-latency Sarvam pipeline: audio -> Saaras v4 -> Patram 1.5 -> Bulbul v4 Flash. */
+  /** Combined low-latency Sarvam pipeline: audio -> Saaras v3 -> Patram 1.5 -> Bulbul v3. */
   const handleSarvamAudioQuestion = useCallback(
     async (audioBlob: Blob) => {
       voice.clearSpeechError();

@@ -8,9 +8,6 @@ import {
   Server,
   Volume2,
   Mic,
-  KeyRound,
-  Eye,
-  EyeOff,
 } from 'lucide-react';
 import { AppSettings, HealthStatus, VoiceEngine, VoiceLangPref } from '../types/pustak';
 import { checkServerHealth, getEnvApiUrl, normalizeUrl } from '../services/patramClient';
@@ -27,8 +24,6 @@ export function SettingsModal({ open, settings, health, onClose, onSave }: Setti
   const [url, setUrl] = useState(settings.apiUrl);
   const [voiceLang, setVoiceLang] = useState<VoiceLangPref>(settings.voiceLang);
   const [voiceEngine, setVoiceEngine] = useState<VoiceEngine>(settings.voiceEngine);
-  const [sarvamApiKey, setSarvamApiKey] = useState(settings.sarvamApiKey);
-  const [showSarvamKey, setShowSarvamKey] = useState(false);
   const [testing, setTesting] = useState(false);
   const [testResult, setTestResult] = useState<HealthStatus>(health);
 
@@ -37,7 +32,6 @@ export function SettingsModal({ open, settings, health, onClose, onSave }: Setti
       setUrl(settings.apiUrl);
       setVoiceLang(settings.voiceLang);
       setVoiceEngine(settings.voiceEngine);
-      setSarvamApiKey(settings.sarvamApiKey);
       setTestResult(health);
     }
   }, [open, settings, health]);
@@ -61,7 +55,7 @@ export function SettingsModal({ open, settings, health, onClose, onSave }: Setti
         apiUrl: cleanUrl,
         voiceLang,
         voiceEngine,
-        sarvamApiKey: sarvamApiKey.trim(),
+        sarvamApiKey: settings.sarvamApiKey,
       },
       nextHealth
     );
@@ -186,7 +180,7 @@ export function SettingsModal({ open, settings, health, onClose, onSave }: Setti
                 }`}
               >
                 <div className="text-xs font-bold">Sarvam AI</div>
-                <div className="text-[10px] opacity-80">Bulbul v4 + Saaras v4</div>
+                <div className="text-[10px] opacity-80">Bulbul v3 + Saaras v3</div>
               </button>
               <button
                 type="button"
@@ -201,43 +195,13 @@ export function SettingsModal({ open, settings, health, onClose, onSave }: Setti
                 <div className="text-[10px] opacity-80">Web Speech API</div>
               </button>
             </div>
+            <p className="mt-1.5 text-[10px] text-slate-400 leading-relaxed">
+              {testResult.sarvam_configured ? (
+                <span className="text-emerald-300 font-semibold">Server voice active • </span>
+              ) : null}
+              Managed securely on the server when online. Automatically falls back to Browser Web Speech offline.
+            </p>
           </div>
-
-          {/* Optional Sarvam API Key */}
-          {voiceEngine === 'sarvam' && (
-            <div>
-              <label className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-300 mb-1.5">
-                <span className="flex items-center gap-1.5">
-                  <KeyRound className="h-3.5 w-3.5 text-emerald-400" />
-                  Sarvam API Key <span className="text-[10px] font-normal text-slate-400">(optional)</span>
-                </span>
-                {testResult.sarvam_configured && (
-                  <span className="text-[10px] font-semibold text-emerald-300">Server key active</span>
-                )}
-              </label>
-              <div className="relative">
-                <input
-                  type={showSarvamKey ? 'text' : 'password'}
-                  value={sarvamApiKey}
-                  onChange={(e) => setSarvamApiKey(e.target.value)}
-                  placeholder="sk_... (sent via X-Sarvam-Key if needed)"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 pl-3.5 pr-10 py-2.5 font-mono text-xs text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowSarvamKey((s) => !s)}
-                  aria-label={showSarvamKey ? 'Hide key' : 'Show key'}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
-                >
-                  {showSarvamKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
-              </div>
-              <p className="mt-1 text-[10px] text-slate-400 leading-relaxed">
-                Saved in <span className="font-mono text-slate-300">localStorage</span>. If your Kaggle notebook already has{' '}
-                <span className="font-mono text-slate-300">SARVAM_API_KEY</span> set, leave this blank. Automatically falls back to Browser Web Speech when offline.
-              </p>
-            </div>
-          )}
 
           {/* Voice Tutor Language */}
           <div>
