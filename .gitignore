@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+web-app/node_modules/
+
+# Build output
+dist/
+web-app/dist/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+web-app/.env
+web-app/.env.local
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.egg-info/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local archives & stray root lockfile
+PustakPrana_Source.zip
+/package-lock.json

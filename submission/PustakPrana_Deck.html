@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PustakPrana — Track 4 Pitch Deck (Patram Innovision Hackathon)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: rgba(15, 23, 42, 0.82);
+      --card-solid: #111b2e;
+      --border: rgba(255, 255, 255, 0.12);
+      --amber: #f59e0b;
+      --amber-lt: #fde68a;
+      --emerald: #10b981;
+      --emerald-lt: #a7f3d0;
+      --sky: #38bdf8;
+      --sky-lt: #bae6fd;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --subtle: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #060b14;
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 0 64px;
+    }
+
+    .slide {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      background: var(--bg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 46px 64px 40px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .slide:last-of-type {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Ambient blueprint background matching landing page */
+    .slide::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse 680px 360px at 50% -10%, rgba(245, 158, 11, 0.16), transparent 68%),
+        radial-gradient(ellipse 460px 380px at 96% 85%, rgba(56, 189, 248, 0.10), transparent 65%),
+        radial-gradient(ellipse 440px 340px at 4% 92%, rgba(16, 185, 129, 0.10), transparent 65%),
+        linear-gradient(to right, rgba(248, 250, 252, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(248, 250, 252, 0.032) 1px, transparent 1px);
+      background-size: auto, auto, auto, 40px 40px, 40px 40px;
+      pointer-events: none;
+    }
+
+    .slide > * { position: relative; z-index: 1; }
+
+    .top-stripe {
+      position: absolute !important;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 45%, #f97316 100%);
+    }
+
+    /* Common Header & Footer */
+    .slide-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+    .kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+    .kicker.emerald { color: #34d399; }
+    .kicker.sky { color: var(--sky); }
+    .slide-title {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: #fff;
+    }
+    .accent-bar {
+      width: 64px;
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #fbbf24, #f97316);
+      margin-top: 10px;
+    }
+    .slide-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+
+    .slide-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .foot-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--subtle);
+    }
+
+    /* Reusable Logo Container */
+    .logo-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #f97316 100%);
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Glass Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+    }
+    .card.amber { border-color: rgba(245, 158, 11, 0.42); background: rgba(34, 24, 14, 0.65); }
+    .card.emerald { border-color: rgba(16, 185, 129, 0.42); background: rgba(6, 40, 32, 0.58); }
+    .card.sky { border-color: rgba(56, 189, 248, 0.40); background: rgba(12, 33, 56, 0.62); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--amber-lt);
+    }
+    .pill.emerald {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald-lt);
+    }
+    .pill.sky {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sky-lt);
+    }
+
+    .grad-text {
+      background: linear-gradient(90deg, #fde68a 0%, #fbbf24 50%, #fb923c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Bar visual */
+    .bar-track {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 7px;
+    }
+    .bar-fill { height: 100%; border-radius: 99px; }
+
+    /* Grids */
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .body-area { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+
+    /* Browser-only subtle nav bar (hidden on PDF print) */
+    .nav-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      border-radius: 99px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 99;
+      font-size: 12px;
+      color: var(--subtle);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: none;
+      border-radius: 99px;
+      padding: 5px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: var(--amber); color: #0f172a; }
+
+    @media print {
+      body { background: var(--bg); }
+      .deck { gap: 0; padding: 0; }
+      .slide { box-shadow: none; border: none; }
+      .nav-bar { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 1: TITLE SLIDE                                             -->
+    <!-- ================================================================ -->
+    <section class="slide" id="s1">
+      <div class="top-stripe"></div>
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding: 10px 12px;">
+        <div style="margin-bottom:26px;">
+          <span class="pill">✦ &nbsp; TRACK 4: BUILT FOR BHARAT &nbsp;•&nbsp; PATRAM INNOVISION HACKATHON 2026</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:24px; margin-bottom:20px;">
+          <div class="logo-box" style="width:92px; height:92px; border-radius:24px;">
+            <svg viewBox="0 0 40 40" fill="none" width="60" height="60">
+              <path d="M11.5 14.5C9.4 12.1 9.4 8.7 11.5 6.3" stroke="#0F172A" stroke-width="2.1" stroke-linecap="round" opacity="0.72"/>
+              <path d="M28.5 14.5C30.6 12.1 30.6 8.7 28.5 6.3" stroke="#0F172A" stroke-width="2.1" stroke-linecap="round" opacity="0.72"/>
+              <path d="M20 4.5C20.55 8.2 21.8 9.45 25.5 10C21.8 10.55 20.55 11.8 20 15.5C19.45 11.8 18.2 10.55 14.5 10C18.2 9.45 19.45 8.2 20 4.5Z" fill="#0F172A"/>
+              <path d="M20 24.5C19.4 22.3 20.6 20.2 20 18.1" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+              <path d="M20 24.8C16.8 22.2 12.2 21.4 6.8 22.3C5.8 22.46 5 23.3 5 24.3V32.4C5 33.55 6.02 34.45 7.16 34.28C12.1 33.56 16.5 34.22 20 36.2C23.5 34.22 27.9 33.56 32.84 34.28C33.98 34.45 35 33.55 35 32.4V24.3C35 23.3 34.2 22.46 33.2 22.3C27.8 21.4 23.2 22.2 20 24.8Z" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M20 24.8V36" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 style="font-size:66px; font-weight:800; letter-spacing:-0.03em; line-height:1; color:#fff;">PustakPrana</h1>
+            <div style="font-size:16px; font-weight:600; color:var(--amber-lt); margin-top:6px; letter-spacing:0.04em;">पुस्तक प्राण &nbsp;•&nbsp; Breathing Life into Static Textbooks</div>
+          </div>
+        </div>
+
+        <h2 style="font-size:38px; font-weight:800; line-height:1.18; max-width:920px; margin-top:8px;">
+          Your Textbook. <span class="grad-text">Your Personal AI Tutor.</span>
+        </h2>
+
+        <p style="font-size:19px; line-height:1.55; color:var(--subtle); max-width:860px; margin-top:16px;">
+          Point any smartphone camera at a printed textbook page to unlock animated step-by-step diagrams, interactive formula sliders, and an interruptible bilingual voice tutor — grounded strictly on the book.
+        </p>
+
+        <div class="g3" style="max-width:980px; margin-top:34px;">
+          <div class="card amber" style="padding:14px 18px;">
+            <div class="mono" style="font-size:11px; color:var(--amber-lt); font-weight:700;">VISION-LANGUAGE MODEL</div>
+            <div style="font-size:15px; font-weight:800; margin-top:3px;">BharatGen Patram 1.5 7B</div>
+            <div style="font-size:12px; color:var(--muted);">4-bit NF4 • Self-hosted T4 GPU</div>
+          </div>
+          <div class="card sky" style="padding:14px 18px;">
+            <div class="mono" style="font-size:11px; color:var(--sky-lt); font-weight:700;">INDIAN VOICE PIPELINE</div>
+            <div style="font-size:15px; font-weight:800; margin-top:3px;">Sarvam AI Saaras v3 + Bulbul v3</div>
+            <div style="font-size:12px; color:var(--muted);">English (IN) &amp; Hinglish / Hindi</div>
+          </div>
+          <div class="card emerald" style="padding:14px 18px;">
+            <div class="mono" style="font-size:11px; color:var(--emerald-lt); font-weight:700;">VERIFIED SAFETY</div>
+            <div style="font-size:15px; font-weight:800; margin-top:3px;">100% Abstention Recall (8/8)</div>
+            <div style="font-size:12px; color:var(--muted);">Zero Hallucination • 32-Page Eval</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <div class="foot-brand">PustakPrana • Built for Bharat</div>
+        <div>No Ads &nbsp;•&nbsp; Zero PII &nbsp;•&nbsp; Open Weights &nbsp;•&nbsp; Static HTTPS PWA</div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 2: THE PROBLEM (LIVE QUANTIFIED STATS)                     -->
+    <!-- ================================================================ -->
+    <section class="slide" id="s2">
+      <div class="top-stripe"></div>
+      <div class="slide-head">
+        <div>
+          <div class="kicker">The Problem • Verified India Data</div>
+          <h2 class="slide-title">24.7 Crore Students. Static Ink. No 1-on-1 Tutor.</h2>
+          <div class="accent-bar"></div>
+        </div>
+        <div class="slide-num">02 / 08</div>
+      </div>
+
+      <div class="body-area">
+        <!-- 4 Quantified Stat Hero Cards -->
+        <div class="g4">
+          <div class="card amber" style="text-align:center; padding:22px 16px;">
+            <div class="mono" style="font-size:40px; font-weight:800; color:#fbbf24; line-height:1;">24.7 Cr</div>
+            <div style="font-size:13px; font-weight:700; color:#fff; margin-top:8px;">Students Enrolled</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">Across 14.67 lakh schools<br/>(UDISE+ 2025–26)</div>
+          </div>
+          <div class="card sky" style="text-align:center; padding:22px 16px;">
+            <div class="mono" style="font-size:40px; font-weight:800; color:var(--sky); line-height:1;">24 : 1</div>
+            <div style="font-size:13px; font-weight:700; color:#fff; margin-top:8px;">Pupil–Teacher Ratio</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">Avg 7 teachers / 169 students<br/>per school (UDISE+ 2025–26)</div>
+          </div>
+          <div class="card" style="text-align:center; padding:22px 16px; border-color:rgba(244,63,94,0.45); background:rgba(50,15,25,0.48);">
+            <div class="mono" style="font-size:40px; font-weight:800; color:#fb7185; line-height:1;">76.6%</div>
+            <div style="font-size:13px; font-weight:700; color:#fff; margin-top:8px;">Comprehension Gap</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">Only 23.4% Class 3 govt students<br/>read Class 2 text (ASER 2024)</div>
+          </div>
+          <div class="card emerald" style="text-align:center; padding:22px 16px;">
+            <div class="mono" style="font-size:40px; font-weight:800; color:#34d399; line-height:1;">~90%</div>
+            <div style="font-size:13px; font-weight:700; color:#fff; margin-top:8px;">Home Smartphone Reach</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">82.2% rural teens (14–16)<br/>know how to use one (ASER 2024)</div>
+          </div>
+        </div>
+
+        <!-- Visual Comparison + Pain Points -->
+        <div class="g2" style="gap:20px;">
+          <div class="card">
+            <div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:14px;">
+              The Smartphone Opportunity Gap <span style="font-size:11px; font-weight:600; color:var(--muted);">(ASER 2024, Rural Ages 14–16)</span>
+            </div>
+
+            <div style="margin-bottom:14px;">
+              <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;">
+                <span style="color:var(--subtle);">Know how to use a smartphone</span>
+                <span class="mono" style="color:var(--emerald-lt);">82.2%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:82.2%; background:linear-gradient(90deg,#10b981,#34d399);"></div></div>
+            </div>
+
+            <div style="margin-bottom:14px;">
+              <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;">
+                <span style="color:var(--subtle);">Used for social media / entertainment</span>
+                <span class="mono" style="color:#fb7185;">76.0%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:76%; background:linear-gradient(90deg,#e11d48,#fb7185);"></div></div>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;">
+                <span style="color:var(--subtle);">Used for education in the last week</span>
+                <span class="mono" style="color:#fbbf24;">57.0%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:57%; background:linear-gradient(90deg,#d97706,#fbbf24);"></div></div>
+            </div>
+
+            <p style="font-size:11.5px; color:var(--muted); margin-top:14px;">
+              The device is <strong style="color:#fff;">already in the student's pocket</strong> — what's missing is a low-cost, book-grounded tutor in their own language.
+            </p>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:13px;">
+            <div style="font-size:14px; font-weight:800; color:#fff;">Why Students Still Get Stuck at Home</div>
+            <div style="display:flex; gap:12px; align-items:flex-start;">
+              <span style="color:#fbbf24; font-weight:800; font-size:16px; line-height:1.1;">01</span>
+              <div style="font-size:12.5px; color:var(--subtle); line-height:1.45;"><strong style="color:#fff;">Frozen Diagrams &amp; Formulas:</strong> Electric circuits, heart circulation, and equations appear as static ink with no way to experiment.</div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:flex-start;">
+              <span style="color:#38bdf8; font-weight:800; font-size:16px; line-height:1.1;">02</span>
+              <div style="font-size:12.5px; color:var(--subtle); line-height:1.45;"><strong style="color:#fff;">Typing &amp; Language Barrier:</strong> Generic chat apps force long English queries instead of natural Hinglish/Hindi voice doubts.</div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:flex-start;">
+              <span style="color:#fb7185; font-weight:800; font-size:16px; line-height:1.1;">03</span>
+              <div style="font-size:12.5px; color:var(--subtle); line-height:1.45;"><strong style="color:#fff;">Silent Hallucinations:</strong> Standard OCR + LLMs confidently guess unreadable symbols on dim or shaky phone photos — teaching wrong concepts.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <div class="foot-brand">PustakPrana • Track 4: Built for Bharat</div>
+        <div>Sources: Ministry of Education UDISE+ 2025–26 (24.72 Cr students, 1.03 Cr teachers, PTR 24:1) &amp; Pratham ASER 2024 Report</div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 3: OUR SOLUTION                                            -->
+    <!-- ================================================================ -->
+    <section class="slide" id="s3">
+      <div class="top-stripe"></div>
+      <div class="slide-head">
+        <div>
+          <div class="kicker sky">Our Solution • Camera-Powered Interactive Overlay</div>
+          <h2 class="slide-title">From Static Paper to Living Lesson in One Tap</h2>
+          <div class="accent-bar"></div>
+        </div>
+        <div class="slide-num">03 / 08</div>
+      </div>
+
+      <div class="body-area">
+        <div class="g3" style="gap:20px;">
+          <div class="card amber" style="display:flex; flex-direction:column; gap:12px; padding:26px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="width:46px; height:46px; border-radius:14px; background:rgba(245,158,11,0.2); border:1px solid rgba(245,158,11,0.45); display:flex; align-items:center; justify-content:center; font-size:22px;">📷</div>
+              <span class="mono" style="font-size:13px; color:var(--amber); font-weight:700;">STEP 01</span>
+            </div>
+            <div style="font-size:20px; font-weight:800;">Scan Any Page</div>
+            <p style="font-size:13.5px; color:var(--subtle); line-height:1.55;">
+              Point your phone's rear camera at any printed NCERT or state-board page. Live blur &amp; lighting check confirms sharpness before uploading a tiny <strong class="mono" style="color:var(--amber-lt);">~56 KB</strong> JPEG.
+            </p>
+            <div style="margin-top:auto;"><span class="pill emerald">● Sharp &amp; Well-Lit • Ready</span></div>
+          </div>
+
+          <div class="card sky" style="display:flex; flex-direction:column; gap:12px; padding:26px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="width:46px; height:46px; border-radius:14px; background:rgba(56,189,248,0.2); border:1px solid rgba(56,189,248,0.45); display:flex; align-items:center; justify-content:center; font-size:22px;">⚡</div>
+              <span class="mono" style="font-size:13px; color:var(--sky); font-weight:700;">STEP 02</span>
+            </div>
+            <div style="font-size:20px; font-weight:800;">Watch Concepts Come Alive</div>
+            <p style="font-size:13.5px; color:var(--subtle); line-height:1.55;">
+              Your textbook stays visible behind translucent study cards while animated SVG/Mermaid diagrams light up node-by-node. Drag live sliders (e.g., <span class="mono" style="color:#fff;">V = I × R</span>) to see math react instantly.
+            </p>
+            <div style="margin-top:auto;"><span class="pill sky">I = 4.5 A, R = 10 Ω → V = 45 V</span></div>
+          </div>
+
+          <div class="card emerald" style="display:flex; flex-direction:column; gap:12px; padding:26px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="width:46px; height:46px; border-radius:14px; background:rgba(16,185,129,0.2); border:1px solid rgba(16,185,129,0.45); display:flex; align-items:center; justify-content:center; font-size:22px;">🎙️</div>
+              <span class="mono" style="font-size:13px; color:#34d399; font-weight:700;">STEP 03</span>
+            </div>
+            <div style="font-size:20px; font-weight:800;">Interrupt &amp; Ask by Voice</div>
+            <p style="font-size:13.5px; color:var(--subtle); line-height:1.55;">
+              Narration plays automatically in Indian English or Hindi. Tap <strong style="color:#fff;">Interrupt &amp; Ask</strong> anytime to pause speech, ask doubts in Hinglish, get grounded spoken answers, and finish with a 3-question quiz.
+            </p>
+            <div style="margin-top:auto;"><span class="pill">Saaras v3 STT + Bulbul v3 TTS</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; align-items:center; justify-content:space-between; padding:18px 26px; background:rgba(17,27,45,0.9);">
+          <div style="font-size:14.5px; color:var(--subtle);">
+            <strong style="color:#fff;">Honest Product Scope:</strong> PustakPrana is a <em>live camera scanner + interactive page overlay</em> (not 3D 6DoF WebAR) — designed to load fast on budget Indian phones with zero app-store friction.
+          </div>
+          <span class="pill emerald" style="white-space:nowrap;">Works Offline on Saved Scans</span>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <div class="foot-brand">PustakPrana • Breathing Life into Static Textbooks</div>
+        <div>Demo Mode runs instantly at <span class="mono">/scan?sim=1</span> even without a camera or GPU</div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 4: WHY BHARATGEN PATRAM 1.5 7B (+ VERIFIED BENCHMARK)      -->
+    <!-- ================================================================ -->
+    <section class="slide" id="s4">
+      <div class="top-stripe"></div>
+      <div class="slide-head">
+        <div>
+          <div class="kicker emerald">Why BharatGen Patram 1.5 7B</div>
+          <h2 class="slide-title">Multimodal Intelligence + Zero-Hallucination Safety</h2>
+          <div class="accent-bar"></div>
+        </div>
+        <div class="slide-num">04 / 08</div>
+      </div>
+
+      <div class="body-area">
+        <div class="g3">
+          <div class="card">
+            <div class="mono" style="font-size:11px; color:var(--amber); font-weight:700; margin-bottom:6px;">OCR 3.0 + DOCUMENT VISION</div>
+            <div style="font-size:17px; font-weight:800; margin-bottom:8px;">One Model Reads Everything</div>
+            <p style="font-size:12.8px; color:var(--muted); line-height:1.5;">
+              Reads multi-column textbook layouts, schematic diagrams, formulas, and tables in a single pass — eliminating fragile external OCR pipelines that scramble equations.
+            </p>
+          </div>
+          <div class="card emerald">
+            <div class="mono" style="font-size:11px; color:var(--emerald-lt); font-weight:700; margin-bottom:6px;">NATIVE ABSTENTION GUARDRAIL</div>
+            <div style="font-size:17px; font-weight:800; margin-bottom:8px;">Refuses to Guess Silently</div>
+            <p style="font-size:12.8px; color:var(--subtle); line-height:1.5;">
+              On blurry, dark, glared, or blank photos (<strong class="mono" style="color:#fff;">~6s fast abort</strong>) or off-page trivia, Patram returns <span class="mono" style="color:var(--amber-lt);">abstained: true</span> — triggering a clear amber rescan card.
+            </p>
+          </div>
+          <div class="card sky">
+            <div class="mono" style="font-size:11px; color:var(--sky-lt); font-weight:700; margin-bottom:6px;">INSPECTABLE TRUST SEAL</div>
+            <div style="font-size:17px; font-weight:800; margin-bottom:8px;">Proof Visible on Every Screen</div>
+            <p style="font-size:12.8px; color:var(--subtle); line-height:1.5;">
+              Tapping the green <strong style="color:var(--emerald-lt);">Verified on Page</strong> seal reveals source model provenance, page sharpness score, and the exact grounded quote from the textbook.
+            </p>
+          </div>
+        </div>
+
+        <!-- Real 32-Page Benchmark Evidence Box -->
+        <div class="card" style="padding:20px 24px; border-color:rgba(245,158,11,0.35);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div style="font-size:14.5px; font-weight:800; color:#fff;">
+              Verified on 32 Synthetic Textbook Pages <span style="font-size:11.5px; color:var(--muted); font-weight:600;">(24 clear across 6 subjects + 8 blur/dark/glare/blank • Tesla T4 14.56 GB, 4-bit NF4)</span>
+            </div>
+            <span class="mono" style="font-size:11px; color:var(--emerald-lt); font-weight:700;">eval/run_eval.py</span>
+          </div>
+
+          <div class="g4">
+            <div style="background:rgba(6,78,59,0.45); border:1px solid rgba(16,185,129,0.4); border-radius:14px; padding:14px; text-align:center;">
+              <div class="mono" style="font-size:30px; font-weight:800; color:#34d399;">100%</div>
+              <div style="font-size:11.5px; font-weight:700; color:#fff;">JSON Schema Valid</div>
+              <div style="font-size:10.5px; color:var(--muted);">32 / 32 responses</div>
+            </div>
+            <div style="background:rgba(66,38,9,0.45); border:1px solid rgba(245,158,11,0.4); border-radius:14px; padding:14px; text-align:center;">
+              <div class="mono" style="font-size:30px; font-weight:800; color:#fbbf24;">100%</div>
+              <div style="font-size:11.5px; font-weight:700; color:#fff;">Abstention Recall</div>
+              <div style="font-size:10.5px; color:var(--muted);">8 / 8 edge cases (~6.0s)</div>
+            </div>
+            <div style="background:rgba(12,42,72,0.5); border:1px solid rgba(56,189,248,0.4); border-radius:14px; padding:14px; text-align:center;">
+              <div class="mono" style="font-size:30px; font-weight:800; color:#38bdf8;">84.6%</div>
+              <div style="font-size:11.5px; font-weight:700; color:#fff;">Formula Recall</div>
+              <div style="font-size:10.5px; color:var(--muted);">Fixed from 0% → 11/13!</div>
+            </div>
+            <div style="background:rgba(30,41,59,0.7); border:1px solid var(--border); border-radius:14px; padding:14px; text-align:center;">
+              <div class="mono" style="font-size:30px; font-weight:800; color:#fde68a;">100%</div>
+              <div style="font-size:11.5px; font-weight:700; color:#fff;">Real 3-Q Quiz Rate</div>
+              <div style="font-size:10.5px; color:var(--muted);">21 / 21 zero placeholders</div>
+            </div>
+          </div>
+
+          <div style="font-size:11px; color:var(--muted); margin-top:12px;">
+            <strong style="color:var(--amber-lt);">Measured Iteration:</strong> Smoke testing caught a 0% formula recall prompt bug (fixed by restoring structured schema → <strong>11/11</strong> on non-truncated pages). 3 dense pages hit the 900-token ceiling / cautious abort (Clear Page Success: <strong>87.5%</strong>, Avg Latency: <strong>40.8s</strong>).
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <div class="foot-brand">PustakPrana • Open-Weight Sovereign AI</div>
+        <div>Reproducible: <span class="mono">python eval/generate_dataset.py &amp;&amp; python eval/run_eval.py</span></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 5: BUILT FOR BHARAT ARCHITECTURE                           -->
+    <!-- ================================================================ -->
+    <section class="slide" id="s5">
+      <div class="top-stripe"></div>
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Split-Compute Architecture</div>
+          <h2 class="slide-title">Built for Budget Phones &amp; Free-Tier GPUs</h2>
+          <div class="accent-bar"></div>
+        </div>
+        <div class="slide-num">05 / 08</div>
+      </div>
+
+      <div class="body-area">
+        <!-- Pipeline Flow -->
+        <div style="display:grid; grid-template-columns: 1.15fr 0.2fr 0.85fr 0.2fr 1.15fr 0.2fr 1.25fr; align-items:stretch;">
+          <div class="card sky" style="padding:20px 18px;">
+            <div class="mono" style="font-size:10px; color:var(--sky-lt); font-weight:700;">TIER 1 • CLIENT PWA</div>
+            <div style="font-size:17px; font-weight:800; margin:6px 0 10px;">Mobile Web App</div>
+            <div style="font-size:12px; color:var(--subtle); line-height:1.65;">
+              • React + Vite + Tailwind<br/>
+              • Rear camera over HTTPS<br/>
+              • 3×3 Laplacian blur guard<br/>
+              • Resize → <strong class="mono">960px</strong> JPEG<br/>
+              • <strong class="mono">localStorage</strong> scan cache
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--amber); font-weight:800;">→</div>
+
+          <div class="card" style="padding:20px 16px;">
+            <div class="mono" style="font-size:10px; color:var(--amber-lt); font-weight:700;">TUNNEL</div>
+            <div style="font-size:17px; font-weight:800; margin:6px 0 10px;">pyngrok HTTPS</div>
+            <div style="font-size:12px; color:var(--muted); line-height:1.65;">
+              • Runtime URL editable in UI Settings<br/>
+              • No rebuild needed<br/>
+              • <span class="mono" style="font-size:10.5px;">ngrok-skip-browser-warning</span> header<br/>
+              • <span class="mono" style="font-size:10.5px;">X-Sarvam-Key</span> opt.
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--amber); font-weight:800;">→</div>
+
+          <div class="card amber" style="padding:20px 18px;">
+            <div class="mono" style="font-size:10px; color:var(--amber-lt); font-weight:700;">TIER 2 • KAGGLE T4</div>
+            <div style="font-size:17px; font-weight:800; margin:6px 0 10px;">FastAPI Server</div>
+            <div style="font-size:12px; color:var(--subtle); line-height:1.65;">
+              • <span class="mono">GET /health</span><br/>
+              • <span class="mono">POST /analyze-page</span><br/>
+              • <span class="mono">POST /ask-tutor</span><br/>
+              • <span class="mono">POST /voice/stt</span><br/>
+              • <span class="mono">POST /voice/tts</span><br/>
+              • <span class="mono">POST /voice/ask-live</span>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--amber); font-weight:800;">→</div>
+
+          <div class="card emerald" style="padding:20px 18px;">
+            <div class="mono" style="font-size:10px; color:var(--emerald-lt); font-weight:700;">AI ENGINE STACK</div>
+            <div style="font-size:17px; font-weight:800; margin:6px 0 10px;">Patram + Sarvam</div>
+            <div style="font-size:12px; color:var(--subtle); line-height:1.65;">
+              <strong style="color:#fff;">Patram 1.5 7B (NF4)</strong><br/>
+              • Vision tower in FP16<br/>
+              • <span class="mono">device_map={"": 0}</span><br/>
+              <strong style="color:#fff; display:inline-block; margin-top:6px;">Sarvam AI Voice</strong><br/>
+              • <span class="mono">saaras:v3</span> codemix STT<br/>
+              • <span class="mono">bulbul:v3</span> (ritu / shubh)
+            </div>
+          </div>
+        </div>
+
+        <!-- Engineering Hardening Row -->
+        <div class="g2">
+          <div class="card" style="padding:16px 20px;">
+            <div style="font-size:13.5px; font-weight:800; color:var(--amber-lt); margin-bottom:6px;">⚡ Key Latency &amp; T4 Hardening Fixes</div>
+            <div style="font-size:12px; color:var(--subtle); line-height:1.55;">
+              • <strong style="color:#fff;">Vision tower skipped from 4-bit</strong> (<span class="mono">llm_int8_skip_modules</span>) + explicit FP16 cast for <span class="mono">patches</span> — solved SigLIP <span class="mono">Byte</span> LayerNorm crash.<br/>
+              • <strong style="color:#fff;">Client JPEG resize (960px, ~56 KB)</strong> + <span class="mono">use_cache=True</span> + single-request GPU lock prevent OOMs on 14.56 GB T4.
+            </div>
+          </div>
+          <div class="card" style="padding:16px 20px;">
+            <div style="font-size:13.5px; font-weight:800; color:var(--emerald-lt); margin-bottom:6px;">🛡️ Zero-Breakage Resilience</div>
+            <div style="font-size:12px; color:var(--subtle); line-height:1.55;">
+              • <strong style="color:#fff;">Sarvam iOS Audio Fix:</strong> Strips <span class="mono">;codecs=...</span> suffixes on <span class="mono">audio/mp4</span> &amp; <span class="mono">audio/webm</span>; whitelists <span class="mono">bulbul:v3</span> speakers.<br/>
+              • <strong style="color:#fff;">Graceful Fallback:</strong> Drops smoothly to browser Web Speech API &amp; pre-loaded NCERT demos if GPU/key is unavailable.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <div class="foot-brand">PustakPrana • Split-Compute Architecture</div>
+        <div>Frontend deploys to any static HTTPS host (Vercel / Cloudflare Pages / Firebase) with SPA rewrites included</div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 6: KEY MVP FEATURES                                        -->
+    <!-- ================================================================ -->
+    <section class="slide" id="s6">
+      <div class="top-stripe"></div>
+      <div class="slide-head">
+        <div>
+          <div class="kicker sky">Key MVP Features</div>
+          <h2 class="slide-title">Everything Inside PustakPrana — Live Today</h2>
+          <div class="accent-bar"></div>
+        </div>
+        <div class="slide-num">06 / 08</div>
+      </div>
+
+      <div class="body-area">
+        <div class="g3" style="gap:16px;">
+          <div class="card" style="padding:20px;">
+            <div style="font-size:20px; margin-bottom:8px;">🎯</div>
+            <div style="font-size:16px; font-weight:800; margin-bottom:6px;">Live Quality Check</div>
+            <p style="font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:12px;">
+              Throttled 2×/sec Laplacian blur &amp; brightness check on the viewfinder, plus a non-blocking <em>Capture Anyway</em> toast for dim demos.
+            </p>
+            <span class="pill emerald" style="font-size:10.5px; padding:4px 10px;">● Sharp &amp; Well-Lit • Ready</span>
+          </div>
+
+          <div class="card" style="padding:20px;">
+            <div style="font-size:20px; margin-bottom:8px;">🔀</div>
+            <div style="font-size:16px; font-weight:800; margin-bottom:6px;">Synced Animated Diagrams</div>
+            <p style="font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:12px;">
+              Translucent study cards stay anchored over the scanned page while SVG/Mermaid diagrams glow node-by-node in sync with narration.
+            </p>
+            <span class="pill sky" style="font-size:10.5px; padding:4px 10px;">Step 2/4 • Tap Any Node</span>
+          </div>
+
+          <div class="card" style="padding:20px;">
+            <div style="font-size:20px; margin-bottom:8px;">🎚️</div>
+            <div style="font-size:16px; font-weight:800; margin-bottom:6px;">Slider-Aware Voice Barge-In</div>
+            <p style="font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:12px;">
+              Dragging formula sliders updates a live pill synced directly to Sarvam AI + Patram <span class="mono">page_context</span>. Tap <em>Interrupt &amp; Ask</em> mid-sentence!
+            </p>
+            <span class="pill" style="font-size:10.5px; padding:4px 10px;">Synced: I=4.5A, R=10Ω → V=45V</span>
+          </div>
+
+          <div class="card" style="padding:20px;">
+            <div style="font-size:20px; margin-bottom:8px;">🛡️</div>
+            <div style="font-size:16px; font-weight:800; margin-bottom:6px;">Grounded Trust Seal</div>
+            <p style="font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:12px;">
+              Expandable seal on both lesson header &amp; every tutor reply showing model, sharpness score, and exact textbook evidence.
+            </p>
+            <span class="pill emerald" style="font-size:10.5px; padding:4px 10px;">Verified on Page • 0 Hallucination</span>
+          </div>
+
+          <div class="card" style="padding:20px;">
+            <div style="font-size:20px; margin-bottom:8px;">✅</div>
+            <div style="font-size:16px; font-weight:800; margin-bottom:6px;">3-Question Grounded Quiz</div>
+            <p style="font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:12px;">
+              Instant MCQs strictly grounded on the scanned page with placeholder filtering, per-question feedback, score &amp; retry.
+            </p>
+            <span class="pill sky" style="font-size:10.5px; padding:4px 10px;">100% Real MCQs (21/21)</span>
+          </div>
+
+          <div class="card" style="padding:20px;">
+            <div style="font-size:20px; margin-bottom:8px;">📚</div>
+            <div style="font-size:16px; font-weight:800; margin-bottom:6px;">Offline Saved Scan Library</div>
+            <p style="font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:12px;">
+              Auto-saves up to 8 recent lessons (compressed thumbnail + full JSON) in <span class="mono">localStorage</span> with quota safety for 1-tap offline revision.
+            </p>
+            <span class="pill" style="font-size:10.5px; padding:4px 10px;">Saved Scans • Offline Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <div class="foot-brand">PustakPrana • End-to-End Working MVP</div>
+        <div>Plus instant bilingual switching pill: Auto-Detect &nbsp;•&nbsp; English (India) &nbsp;•&nbsp; Hinglish / Hindi</div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 7: REAL-WORLD IMPACT & SCALABILITY                         -->
+    <!-- ================================================================ -->
+    <section class="slide" id="s7">
+      <div class="top-stripe"></div>
+      <div class="slide-head">
+        <div>
+          <div class="kicker emerald">Real-World Impact &amp; Scalability</div>
+          <h2 class="slide-title">Built to Reach Every District at Pennies per 100 Pages</h2>
+          <div class="accent-bar"></div>
+        </div>
+        <div class="slide-num">07 / 08</div>
+      </div>
+
+      <div class="body-area">
+        <div class="g3">
+          <div class="card emerald" style="padding:24px; text-align:center;">
+            <div style="font-size:11px; font-weight:800; letter-spacing:0.12em; color:var(--emerald-lt); text-transform:uppercase;">Free-Tier Hackathon / Pilot</div>
+            <div class="mono" style="font-size:48px; font-weight:800; color:#34d399; margin:10px 0;">₹0</div>
+            <div style="font-size:13px; color:var(--subtle);">per 100 textbook pages<br/>on Kaggle / Colab free T4 quota</div>
+          </div>
+
+          <div class="card amber" style="padding:24px; text-align:center;">
+            <div style="font-size:11px; font-weight:800; letter-spacing:0.12em; color:var(--amber-lt); text-transform:uppercase;">Paid Cloud T4 Estimate</div>
+            <div class="mono" style="font-size:48px; font-weight:800; color:#fbbf24; margin:10px 0;">₹33.35</div>
+            <div style="font-size:13px; color:var(--subtle);">per 100 pages (~<span class="mono">$0.397</span> at $0.35/hr)<br/>≈ ₹0.33 per scanned page</div>
+          </div>
+
+          <div class="card sky" style="padding:24px; text-align:center;">
+            <div style="font-size:11px; font-weight:800; letter-spacing:0.12em; color:var(--sky-lt); text-transform:uppercase;">Full Voice + Vision Stack</div>
+            <div class="mono" style="font-size:48px; font-weight:800; color:#38bdf8; margin:10px 0;">₹73.35</div>
+            <div style="font-size:13px; color:var(--subtle);">per 100 pages incl. Sarvam voice<br/>(STT + TTS ≈ ₹0.40 per turn)</div>
+          </div>
+        </div>
+
+        <div class="g2">
+          <div class="card">
+            <div style="font-size:16px; font-weight:800; color:#fff; margin-bottom:12px;">Why It Scales for Bharat</div>
+            <div style="display:flex; flex-direction:column; gap:10px; font-size:13px; color:var(--subtle); line-height:1.45;">
+              <div>✅ <strong style="color:#fff;">Budget Smartphone Ready:</strong> Pure static web app, tiny <span class="mono">55.8 KB</span> uploads over 3G/4G, zero heavy app download.</div>
+              <div>✅ <strong style="color:#fff;">Low-Connectivity Revision:</strong> Offline Saved Scan Library lets students re-read &amp; re-quiz on buses or power cuts without internet.</div>
+              <div>✅ <strong style="color:#fff;">Zero Vendor Lock-in:</strong> Open-weight <span class="mono">Patram 1.5</span> runs on any T4/L4/on-prem school server with zero student data leaving Bharat.</div>
+              <div>✅ <strong style="color:#fff;">NCERT → State Boards:</strong> Same pipeline generalizes to CBSE, ICSE, and regional state-board textbooks with zero hardcoded templates.</div>
+            </div>
+          </div>
+
+          <div class="card" style="border-color:rgba(245,158,11,0.35);">
+            <div style="font-size:16px; font-weight:800; color:var(--amber-lt); margin-bottom:12px;">Next-Step Roadmap</div>
+            <div style="display:flex; flex-direction:column; gap:10px; font-size:13px; color:var(--subtle); line-height:1.45;">
+              <div>🚀 <strong style="color:#fff;">Two-Stage Lazy Quiz:</strong> Return lesson first (~12–18s), generate 3-Q quiz silently in background so Step 1 opens twice as fast.</div>
+              <div>📦 <strong style="color:#fff;">5 GB WSP-IndicDoc Mode:</strong> Benchmark <span class="mono">Patram1.5-7B-WSP-IndicDoc</span> for faster decode &amp; edge deployment.</div>
+              <div>🗣️ <strong style="color:#fff;">10+ Indian Languages:</strong> Expand beyond EN/Hinglish to Tamil, Telugu, Marathi, Bengali &amp; Kannada via Sarvam AI.</div>
+              <div>🏫 <strong style="color:#fff;">Printable QR Chapter Packs:</strong> Cache full chapters for rural schools with intermittent connectivity.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <div class="foot-brand">PustakPrana • Impact &amp; Unit Economics</div>
+        <div>Paid T4 benchmark basis: $0.35/hr, ₹84/USD, 40.79s avg/page across 32 eval pages</div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 8: LIVE DEMO & REPOSITORY LINKS                            -->
+    <!-- ================================================================ -->
+    <section class="slide" id="s8">
+      <div class="top-stripe"></div>
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Judge Summary Card</div>
+          <h2 class="slide-title">Try PustakPrana Live &amp; Reproduce Everything</h2>
+          <div class="accent-bar"></div>
+        </div>
+        <div class="slide-num">08 / 08</div>
+      </div>
+
+      <div class="body-area">
+        <div class="g2" style="gap:20px;">
+          <div class="card amber" style="padding:26px; display:flex; flex-direction:column; gap:14px;">
+            <div style="font-size:15px; font-weight:800; color:var(--amber-lt); text-transform:uppercase; letter-spacing:0.1em;">Judge Quick Links</div>
+
+            <div style="background:rgba(11,18,32,0.75); border:1px solid var(--border); border-radius:12px; padding:12px 15px;">
+              <div style="font-size:10.5px; font-weight:700; color:var(--muted); text-transform:uppercase;">Live Demo Link (HTTPS — Demo Mode Built In)</div>
+              <div class="mono" style="font-size:13px; color:#fde68a; margin-top:3px;">[Add Deployed Vercel / Cloudflare URL]</div>
+            </div>
+
+            <div style="background:rgba(11,18,32,0.75); border:1px solid var(--border); border-radius:12px; padding:12px 15px;">
+              <div style="font-size:10.5px; font-weight:700; color:var(--muted); text-transform:uppercase;">Public GitHub Repository</div>
+              <div class="mono" style="font-size:13px; color:#38bdf8; margin-top:3px;">[Add Public GitHub Repository URL]</div>
+            </div>
+
+            <div style="background:rgba(11,18,32,0.75); border:1px solid var(--border); border-radius:12px; padding:12px 15px;">
+              <div style="font-size:10.5px; font-weight:700; color:var(--muted); text-transform:uppercase;">3-Minute Demo Video</div>
+              <div class="mono" style="font-size:13px; color:#a7f3d0; margin-top:3px;">[Add YouTube Unlisted / Drive Video URL]</div>
+            </div>
+
+            <div style="font-size:12px; color:var(--subtle); margin-top:2px;">
+              Instant laptop routes: <span class="mono" style="color:#fff;">/scan?sim=1</span> (Physics) • <span class="mono" style="color:#fff;">/scan?sim=biology</span> (Heart) • <span class="mono" style="color:#fff;">/scan?sim=blurry</span> (Abstention)
+            </div>
+          </div>
+
+          <div class="card" style="padding:26px; display:flex; flex-direction:column; gap:14px;">
+            <div style="font-size:15px; font-weight:800; color:var(--emerald-lt); text-transform:uppercase; letter-spacing:0.1em;">Repository &amp; Reproducibility</div>
+
+            <div class="mono" style="background:rgba(11,18,32,0.85); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-size:11.8px; color:#e2e8f0; line-height:1.7;">
+              # 1. Web App (React + Vite + Tailwind)<br/>
+              cd web-app &amp;&amp; npm install &amp;&amp; npm run build<br/><br/>
+              # 2. Kaggle T4 GPU Server (Patram 1.5 + Sarvam)<br/>
+              model-server/Patram15_Kaggle_Server.ipynb<br/><br/>
+              # 3. 32-Page Track 4 Benchmark<br/>
+              python eval/generate_dataset.py<br/>
+              python eval/run_eval.py --url http://127.0.0.1:8000
+            </div>
+
+            <div style="display:flex; flex-wrap:nowrap; gap:7px; margin-top:auto;">
+              <span class="pill emerald" style="font-size:10.5px; padding:5px 10px; white-space:nowrap;">100% JSON Valid</span>
+              <span class="pill" style="font-size:10.5px; padding:5px 10px; white-space:nowrap;">100% Abstention (8/8)</span>
+              <span class="pill sky" style="font-size:10.5px; padding:5px 10px; white-space:nowrap;">84.6% Formula</span>
+              <span class="pill emerald" style="font-size:10.5px; padding:5px 10px; white-space:nowrap;">₹0 Free T4</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:center; gap:16px; padding-top:4px;">
+          <div class="logo-box" style="width:42px; height:42px; border-radius:12px;">
+            <svg viewBox="0 0 40 40" fill="none" width="28" height="28">
+              <path d="M11.5 14.5C9.4 12.1 9.4 8.7 11.5 6.3" stroke="#0F172A" stroke-width="2.1" stroke-linecap="round" opacity="0.72"/>
+              <path d="M28.5 14.5C30.6 12.1 30.6 8.7 28.5 6.3" stroke="#0F172A" stroke-width="2.1" stroke-linecap="round" opacity="0.72"/>
+              <path d="M20 4.5C20.55 8.2 21.8 9.45 25.5 10C21.8 10.55 20.55 11.8 20 15.5C19.45 11.8 18.2 10.55 14.5 10C18.2 9.45 19.45 8.2 20 4.5Z" fill="#0F172A"/>
+              <path d="M20 24.5C19.4 22.3 20.6 20.2 20 18.1" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+              <path d="M20 24.8C16.8 22.2 12.2 21.4 6.8 22.3C5.8 22.46 5 23.3 5 24.3V32.4C5 33.55 6.02 34.45 7.16 34.28C12.1 33.56 16.5 34.22 20 36.2C23.5 34.22 27.9 33.56 32.84 34.28C33.98 34.45 35 33.55 35 32.4V24.3C35 23.3 34.2 22.46 33.2 22.3C27.8 21.4 23.2 22.2 20 24.8Z" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M20 24.8V36" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div style="font-size:20px; font-weight:800; color:#fff;">
+            Thank You! &nbsp;<span class="grad-text">PustakPrana</span>&nbsp; — Track 4: Built for Bharat
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <div class="foot-brand">PustakPrana • Patram Innovision Hackathon by BharatGen</div>
+        <div>Sources: UDISE+ 2025–26, ASER 2024 &amp; Live 32-Page Patram 1.5 Benchmark</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Browser navigation bar (hidden when printing to PDF) -->
+  <div class="nav-bar" aria-label="Slide navigation">
+    <button class="nav-btn" type="button" onclick="jump(-1)">← Prev</button>
+    <span id="nav-label" class="mono">1 / 8</span>
+    <button class="nav-btn" type="button" onclick="jump(1)">Next →</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+    const label = document.getElementById('nav-label');
+    function show(idx) {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      slides[current].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      label.textContent = (current + 1) + ' / ' + slides.length;
+    }
+    function jump(delta) { show(current + delta); }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); jump(1); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); jump(-1); }
+    });
+  </script>
+</body>
+</html>

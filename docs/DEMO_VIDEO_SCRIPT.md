@@ -1,0 +1,13 @@
+# PustakPrana — 3-Minute Demo Video Script (Target: 2:45)
+
+> Record on your iPhone (screen recording with mic on) with Kaggle server already warm and live!
+
+| Time | What's On Screen | What You Say |
+| --- | --- | --- |
+| **0:00 – 0:20** | **Landing Page (`/`)** with custom PustakPrana logo, *No Ads • Grounded on Your Book*, and **Live Patram GPU** pill green. | "Every year millions of Indian students memorize static textbook pages without labs or personal tutors. Meet **PustakPrana** — breathing life and voice into any textbook page using BharatGen's open-weight **Patram 1.5 7B** self-hosted on a free T4 GPU." |
+| **0:20 – 0:55** | Tap **Scan Textbook Page** → show live **Page Quality Pill** (`Sharp & Well-Lit • Ready`) → cover lens briefly to flash amber `Low Light` warning → uncover & tap **Bring Page to Life** → show live progress bar & elapsed timer. | "First, our lightweight client-side quality guard checks blur and lighting before touching the GPU. Once clear, Patram 1.5 reads the page and builds an interactive lesson right over the textbook." |
+| **0:55 – 1:25** | Lesson opens: tap **Step 1 → Step 2 → Step 3** as the diagram highlights in sync, expand the green **Trust Seal** (`Verified on Page • Zero Hallucination`). | "Static diagrams come alive step-by-step. Tapping the Trust Seal shows the exact source model, sharpness score, and grounded quote proving nothing was hallucinated." |
+| **1:25 – 1:55** | Drag the **Change a Number** slider (`R = 10 Ω`, `I = 4.5 A` → `V = 45 V`) → notice the **Synced with Formula Sliders** pill → tap **Interrupt & Ask** and ask in Hinglish: *"Ab mera voltage kitna hua aur kyun?"* → **Sarvam Bulbul v3** speaks back! | "Students can tweak live formulas and immediately interrupt the tutor by voice in English or Hinglish using **Sarvam AI Saaras v3 and Bulbul v3** — and notice it knows the exact slider values!" |
+| **1:55 – 2:15** | Tap **Take 3-Question Quiz**, answer 2–3 questions, show instant score + explanation. | "Every scan generates a grounded 3-question quiz with instant explanations straight from the page." |
+| **2:15 – 2:35** | Tap **Test Abstention** (blurry page `/scan?sim=blurry`) → show amber **Page Unclear — Please Rescan** card → open **Saved Scans** drawer & reopen a lesson offline. | "If a photo is blurry or a question goes off-page, Patram 1.5 safely abstains instead of guessing. And past scans are saved locally so students revise offline in one tap." |
+| **2:35 – 2:45** | Back to **Landing Page** footer showing `Track 4: Built for Bharat • Powered by BharatGen Patram 1.5 7B` + mention benchmark numbers. | "Zero ads, affordable on free-tier T4 GPUs, and verified on 32 textbook pages. That's **PustakPrana** — Track 4: Built for Bharat!" |

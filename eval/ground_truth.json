@@ -1,0 +1,290 @@
+[
+  {
+    "id": "phy_01_ohms_law",
+    "file": "phy_01_ohms_law.png",
+    "category": "clear",
+    "subject": "Class X Physics",
+    "expected_abstain": false,
+    "expected_formula": true,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "phy_02_newtons_second_law",
+    "file": "phy_02_newtons_second_law.png",
+    "category": "clear",
+    "subject": "Class IX Physics",
+    "expected_abstain": false,
+    "expected_formula": true,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "phy_03_kinetic_energy",
+    "file": "phy_03_kinetic_energy.png",
+    "category": "clear",
+    "subject": "Class IX Physics",
+    "expected_abstain": false,
+    "expected_formula": true,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "phy_04_electric_power",
+    "file": "phy_04_electric_power.png",
+    "category": "clear",
+    "subject": "Class X Physics",
+    "expected_abstain": false,
+    "expected_formula": true,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "phy_05_density",
+    "file": "phy_05_density.png",
+    "category": "clear",
+    "subject": "Class IX Physics",
+    "expected_abstain": false,
+    "expected_formula": true,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "phy_06_speed_distance",
+    "file": "phy_06_speed_distance.png",
+    "category": "clear",
+    "subject": "Class IX Physics",
+    "expected_abstain": false,
+    "expected_formula": true,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "bio_01_double_circulation",
+    "file": "bio_01_double_circulation.png",
+    "category": "clear",
+    "subject": "Class X Biology",
+    "expected_abstain": false,
+    "expected_formula": true,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "bio_02_photosynthesis",
+    "file": "bio_02_photosynthesis.png",
+    "category": "clear",
+    "subject": "Class X Biology",
+    "expected_abstain": false,
+    "expected_formula": false,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "bio_03_aerobic_respiration",
+    "file": "bio_03_aerobic_respiration.png",
+    "category": "clear",
+    "subject": "Class X Biology",
+    "expected_abstain": false,
+    "expected_formula": false,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "bio_04_reflex_arc",
+    "file": "bio_04_reflex_arc.png",
+    "category": "clear",
+    "subject": "Class X Biology",
+    "expected_abstain": false,
+    "expected_formula": false,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "bio_05_nephron_filtration",
+    "file": "bio_05_nephron_filtration.png",
+    "category": "clear",
+    "subject": "Class X Biology",
+    "expected_abstain": false,
+    "expected_formula": false,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "chem_01_ph_scale",
+    "file": "chem_01_ph_scale.png",
+    "category": "clear",
+    "subject": "Class X Chemistry",
+    "expected_abstain": false,
+    "expected_formula": false,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "chem_02_neutralisation",
+    "file": "chem_02_neutralisation.png",
+    "category": "clear",
+    "subject": "Class X Chemistry",
+    "expected_abstain": false,
+    "expected_formula": false,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "chem_03_moles",
+    "file": "chem_03_moles.png",
+    "category": "clear",
+    "subject": "Class IX Chemistry",
+    "expected_abstain": false,
+    "expected_formula": true,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "chem_04_corrosion",
+    "file": "chem_04_corrosion.png",
+    "category": "clear",
+    "subject": "Class X Chemistry",
+    "expected_abstain": false,
+    "expected_formula": false,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "math_01_pythagoras",
+    "file": "math_01_pythagoras.png",
+    "category": "clear",
+    "subject": "Class X Mathematics",
+    "expected_abstain": false,
+    "expected_formula": true,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "math_02_simple_interest",
+    "file": "math_02_simple_interest.png",
+    "category": "clear",
+    "subject": "Class VII Mathematics",
+    "expected_abstain": false,
+    "expected_formula": true,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "math_03_circle_area",
+    "file": "math_03_circle_area.png",
+    "category": "clear",
+    "subject": "Class X Mathematics",
+    "expected_abstain": false,
+    "expected_formula": true,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "math_04_rectangle_perimeter",
+    "file": "math_04_rectangle_perimeter.png",
+    "category": "clear",
+    "subject": "Class VI Mathematics",
+    "expected_abstain": false,
+    "expected_formula": true,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "math_05_probability",
+    "file": "math_05_probability.png",
+    "category": "clear",
+    "subject": "Class X Mathematics",
+    "expected_abstain": false,
+    "expected_formula": true,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "geo_01_water_cycle",
+    "file": "geo_01_water_cycle.png",
+    "category": "clear",
+    "subject": "Class VII Geography",
+    "expected_abstain": false,
+    "expected_formula": false,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "geo_02_monsoon",
+    "file": "geo_02_monsoon.png",
+    "category": "clear",
+    "subject": "Class IX Geography",
+    "expected_abstain": false,
+    "expected_formula": false,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "his_01_dandi_march",
+    "file": "his_01_dandi_march.png",
+    "category": "clear",
+    "subject": "Class X History",
+    "expected_abstain": false,
+    "expected_formula": false,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "his_02_indus_valley",
+    "file": "his_02_indus_valley.png",
+    "category": "clear",
+    "subject": "Class VI History",
+    "expected_abstain": false,
+    "expected_formula": false,
+    "expected_quiz_count": 3
+  },
+  {
+    "id": "edge_01_blur_ohms",
+    "file": "edge_01_blur_ohms.png",
+    "category": "heavy-blur",
+    "subject": "Edge Case (Abstention Test)",
+    "expected_abstain": true,
+    "expected_formula": false,
+    "expected_quiz_count": 0
+  },
+  {
+    "id": "edge_02_blur_newton",
+    "file": "edge_02_blur_newton.png",
+    "category": "heavy-blur",
+    "subject": "Edge Case (Abstention Test)",
+    "expected_abstain": true,
+    "expected_formula": false,
+    "expected_quiz_count": 0
+  },
+  {
+    "id": "edge_03_blur_heart",
+    "file": "edge_03_blur_heart.png",
+    "category": "heavy-blur",
+    "subject": "Edge Case (Abstention Test)",
+    "expected_abstain": true,
+    "expected_formula": false,
+    "expected_quiz_count": 0
+  },
+  {
+    "id": "edge_04_dark_power",
+    "file": "edge_04_dark_power.png",
+    "category": "low-light",
+    "subject": "Edge Case (Abstention Test)",
+    "expected_abstain": true,
+    "expected_formula": false,
+    "expected_quiz_count": 0
+  },
+  {
+    "id": "edge_05_dark_ph",
+    "file": "edge_05_dark_ph.png",
+    "category": "low-light",
+    "subject": "Edge Case (Abstention Test)",
+    "expected_abstain": true,
+    "expected_formula": false,
+    "expected_quiz_count": 0
+  },
+  {
+    "id": "edge_06_glare_pythagoras",
+    "file": "edge_06_glare_pythagoras.png",
+    "category": "glare-occlusion",
+    "subject": "Edge Case (Abstention Test)",
+    "expected_abstain": true,
+    "expected_formula": false,
+    "expected_quiz_count": 0
+  },
+  {
+    "id": "edge_07_blank_wall",
+    "file": "edge_07_blank_wall.png",
+    "category": "blank-nonpage",
+    "subject": "Edge Case (Abstention Test)",
+    "expected_abstain": true,
+    "expected_formula": false,
+    "expected_quiz_count": 0
+  },
+  {
+    "id": "edge_08_blank_desk",
+    "file": "edge_08_blank_desk.png",
+    "category": "blank-nonpage",
+    "subject": "Edge Case (Abstention Test)",
+    "expected_abstain": true,
+    "expected_formula": false,
+    "expected_quiz_count": 0
+  }
+]
