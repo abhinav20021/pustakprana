@@ -246,7 +246,21 @@ export function LivingLessonOverlay({
 
   const handleSelectDiagramNode = useCallback(
     (nodeKey: string) => {
-      const idx = steps.findIndex((s) => s.highlight_node === nodeKey);
+      let idx = steps.findIndex((s) => s.highlight_node === nodeKey);
+      if (idx < 0) {
+        const aliasMap: Record<string, string> = {
+          battery: 'A',
+          resistor: 'B',
+          ammeter: 'C',
+          voltmeter: 'B',
+          right: 'A',
+          lungs: 'B',
+          left: 'C',
+          body: 'C',
+        };
+        const alias = aliasMap[nodeKey];
+        if (alias) idx = steps.findIndex((s) => s.highlight_node === alias);
+      }
       if (idx >= 0) handleStepSelect(idx);
     },
     [steps, handleStepSelect]
@@ -346,6 +360,8 @@ export function LivingLessonOverlay({
               <div className="rounded-2xl border border-white/10 bg-slate-950/55 p-2.5">
                 <AnimatedDiagram
                   builtinKind={lesson.builtin_diagram}
+                  title={lesson.title}
+                  detectedText={lesson.detected_text}
                   mermaidCode={lesson.mermaid_diagram}
                   steps={steps}
                   isCycle={/cycle|circulation|loop/i.test(lesson.title || '')}

@@ -46,6 +46,41 @@
   animation: flowDash 1s linear infinite;
 }
 
+@keyframes flowDashUp {
+  to {
+    stroke-dashoffset: 28;
+  }
+}
+
+.animate-flow-dash-up {
+  animation: flowDashUp 1.1s linear infinite;
+}
+
+@keyframes cloudDrift {
+  0%, 100% { transform: translateX(-3px); }
+  50% { transform: translateX(4px); }
+}
+
+.animate-cloud-drift {
+  animation: cloudDrift 3.6s ease-in-out infinite;
+}
+
+@keyframes rainFall {
+  0% { transform: translateY(-4px); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(28px); opacity: 0; }
+}
+
+.animate-rain-1 { animation: rainFall 1.15s linear infinite; }
+.animate-rain-2 { animation: rainFall 1.15s linear 0.55s infinite; }
+
+/* Animate EVERY Mermaid flowchart edge and gently pulse the highlighted node */
+.mermaid-animated path.flowchart-link,
+.mermaid-animated .edgePath path {
+  stroke-dasharray: 8 5 !important;
+  animation: flowDash 1.1s linear infinite;
+}
+
 /* Soft pulsing ring for active step node & mic barge-in */
 @keyframes softPulse {
   0%,

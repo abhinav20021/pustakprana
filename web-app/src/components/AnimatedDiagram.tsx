@@ -1,6 +1,13 @@
 import { useEffect, useId, useMemo, useState } from 'react';
 import mermaid from 'mermaid';
 import { BuiltinDiagramKind, LessonStep } from '../types/pustak';
+import {
+  detectVisualScene,
+  NewtonForceSvg,
+  PhotosynthesisSvg,
+  PhScaleSvg,
+  WaterCycleSvg,
+} from './TopicDiagrams';
 
 mermaid.initialize({
   startOnLoad: false,
@@ -22,6 +29,8 @@ mermaid.initialize({
 
 interface AnimatedDiagramProps {
   builtinKind?: BuiltinDiagramKind;
+  title?: string;
+  detectedText?: string;
   mermaidCode?: string;
   steps?: LessonStep[];
   isCycle?: boolean;
@@ -438,6 +447,8 @@ function DoubleCirculationSvg({ activeNode, onSelectNode }: { activeNode?: strin
 
 export function AnimatedDiagram({
   builtinKind,
+  title,
+  detectedText,
   mermaidCode,
   steps = [],
   isCycle,
@@ -448,13 +459,18 @@ export function AnimatedDiagram({
   const [renderedSvg, setRenderedSvg] = useState<string>('');
   const [mermaidErr, setMermaidErr] = useState(false);
 
+  const visualScene = useMemo(
+    () => detectVisualScene(builtinKind, title, detectedText, steps),
+    [builtinKind, title, detectedText, steps]
+  );
+
   const sanitizedMermaid = useMemo(
-    () => (mermaidCode ? sanitizeMermaid(mermaidCode, activeNode) : ''),
-    [mermaidCode, activeNode]
+    () => (!visualScene && mermaidCode ? sanitizeMermaid(mermaidCode, activeNode) : ''),
+    [visualScene, mermaidCode, activeNode]
   );
 
   useEffect(() => {
-    if (builtinKind || !sanitizedMermaid) {
+    if (visualScene || !sanitizedMermaid) {
       setRenderedSvg('');
       setMermaidErr(false);
       return;
@@ -484,17 +500,37 @@ export function AnimatedDiagram({
     return () => {
       cancelled = true;
     };
-  }, [builtinKind, sanitizedMermaid, reactId]);
+  }, [visualScene, sanitizedMermaid, reactId]);
 
-  if (builtinKind === 'ohms-law') {
-    return <OhmsLawSvg activeNode={activeNode} onSelectNode={onSelectNode} />;
+  if (visualScene === 'ohms-law') {
+    const mapped =
+      activeNode === 'A' ? 'battery' : activeNode === 'B' ? 'resistor' : activeNode === 'C' ? 'ammeter' : activeNode;
+    return <OhmsLawSvg activeNode={mapped} onSelectNode={onSelectNode} />;
   }
 
-  if (builtinKind === 'double-circulation') {
-    return <DoubleCirculationSvg activeNode={activeNode} onSelectNode={onSelectNode} />;
+  if (visualScene === 'double-circulation') {
+    const mapped =
+      activeNode === 'A' ? 'right' : activeNode === 'B' ? 'lungs' : activeNode === 'C' ? 'left' : activeNode;
+    return <DoubleCirculationSvg activeNode={mapped} onSelectNode={onSelectNode} />;
   }
 
-  // Always render an interactive visual diagram — fall back to StepsFlowDiagram if Mermaid failed or was omitted
+  if (visualScene === 'water-cycle') {
+    return <WaterCycleSvg steps={steps} activeNode={activeNode} onSelectNode={onSelectNode} />;
+  }
+
+  if (visualScene === 'photosynthesis') {
+    return <PhotosynthesisSvg steps={steps} activeNode={activeNode} onSelectNode={onSelectNode} />;
+  }
+
+  if (visualScene === 'newton-force') {
+    return <NewtonForceSvg steps={steps} activeNode={activeNode} onSelectNode={onSelectNode} />;
+  }
+
+  if (visualScene === 'ph-scale') {
+    return <PhScaleSvg steps={steps} activeNode={activeNode} onSelectNode={onSelectNode} />;
+  }
+
+  // Always render an interactive animated visual — fall back to StepsFlowDiagram if Mermaid failed or was omitted
   if (mermaidErr || !sanitizedMermaid || !renderedSvg) {
     if (steps.length > 0) {
       return (
@@ -517,7 +553,7 @@ export function AnimatedDiagram({
 
   return (
     <div
-      className="w-full overflow-x-auto [&_svg]:max-w-full [&_svg]:h-auto [&_svg]:mx-auto rounded-xl bg-slate-950/35 p-2"
+      className="mermaid-animated w-full overflow-x-auto [&_svg]:max-w-full [&_svg]:h-auto [&_svg]:mx-auto rounded-xl bg-slate-950/35 p-2"
       dangerouslySetInnerHTML={{ __html: renderedSvg }}
     />
   );
