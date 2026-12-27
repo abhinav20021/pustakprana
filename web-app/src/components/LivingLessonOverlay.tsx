@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ChevronLeft,
@@ -8,6 +8,7 @@ import {
   RotateCcw,
   Sparkles,
   Square,
+  X,
 } from 'lucide-react';
 import {
   AskTutorResponse,
@@ -65,6 +66,7 @@ export function LivingLessonOverlay({
   const [tutorReply, setTutorReply] = useState<AskTutorResponse | null>(null);
   const [autoPlay, setAutoPlay] = useState(true);
   const [sliderSummary, setSliderSummary] = useState<string | null>(null);
+  const lessonMainRef = useRef<HTMLElement | null>(null);
 
   const handleSliderValuesChange = useCallback((summary: string) => {
     setSliderSummary(summary);
@@ -88,6 +90,17 @@ export function LivingLessonOverlay({
     sarvamApiKey,
   });
   const activeStep = steps[stepIdx];
+
+  const showInlineReply = Boolean(
+    tutorReply && !thinking && !voice.isListening && voice.voiceStage !== 'transcribing'
+  );
+
+  // Scroll lesson gently to top when a tutor answer arrives so diagram + answer are both visible
+  useEffect(() => {
+    if (showInlineReply) {
+      lessonMainRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [showInlineReply]);
 
   // Auto-read active step aloud whenever step changes
   useEffect(() => {
@@ -292,8 +305,8 @@ export function LivingLessonOverlay({
         </div>
       </div>
 
-      {/* AR Overlay Content Stack */}
-      <main className="relative z-10 flex-1 overflow-y-auto px-4 pt-1 pb-40 space-y-3">
+      {/* AI Overlay Content Stack */}
+      <main ref={lessonMainRef} className="relative z-10 flex-1 overflow-y-auto px-4 pt-1 pb-40 space-y-3">
         {lesson.abstained ? (
           <div className="mt-10">
             <AbstentionCard
@@ -341,91 +354,173 @@ export function LivingLessonOverlay({
                 />
               </div>
 
-              {/* Active Step Translucent Paper Card + Controls */}
-              {activeStep && (
-                <div className="mt-3 rounded-2xl border border-amber-400/40 bg-amber-500/12 p-3">
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <div className="text-xs font-extrabold text-amber-300">
-                      {stepIdx + 1}. {activeStep.label}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        voice.isSpeaking
-                          ? voice.stopSpeaking()
-                          : voice.speak(activeStep.narration)
-                      }
-                      className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold text-white hover:bg-white/25"
-                    >
-                      {voice.isSpeaking ? (
-                        <>
-                          <Square className="h-2.5 w-2.5 fill-current" />
-                          Stop
-                        </>
-                      ) : (
-                        <>
-                          <Play className="h-2.5 w-2.5 fill-current" />
-                          Speak
-                        </>
+              {/* Swap active step card cleanly for the Tutor Answer while paused — zero overlap */}
+              {showInlineReply && tutorReply ? (
+                <div className="mt-3">
+                  {tutorReply.abstained ? (
+                    <AbstentionCard
+                      compact
+                      title="Off-Page / Unclear Question"
+                      reason={tutorReply.abstention_reason}
+                      onDismiss={handleResumeLesson}
+                    />
+                  ) : (
+                    <div className="rounded-2xl border border-emerald-400/50 bg-slate-950/92 p-3.5 text-white shadow-inner">
+                      <div className="flex items-start justify-between gap-2 mb-1.5">
+                        <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                          <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                          <span>
+                            {tutorReply.voice_source === 'sarvam'
+                              ? 'Sarvam • Bulbul v3 Answer'
+                              : 'Patram Tutor Answer'}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          {voice.isSpeaking && (
+                            <button
+                              type="button"
+                              onClick={() => voice.stopSpeaking()}
+                              className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-white/25"
+                            >
+                              <Square className="h-2.5 w-2.5 fill-current" />
+                              Stop
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={handleResumeLesson}
+                            aria-label="Close answer and resume lesson"
+                            className="text-slate-400 hover:text-white"
+                          >
+                            <X className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </div>
+                      {lastQuestion && (
+                        <p className="text-[11px] text-slate-300 italic mb-1.5">Q: “{lastQuestion}”</p>
                       )}
-                    </button>
-                  </div>
-                  <p className="text-[13px] font-medium leading-relaxed text-white">
-                    {activeStep.narration}
-                  </p>
-                  <div className="mt-2 rounded-lg bg-slate-950/50 px-2.5 py-1.5 text-[11px] font-semibold text-amber-100">
-                    Overlay note: {activeStep.card_text}
-                  </div>
+                      <p className="text-[13px] leading-relaxed text-white font-medium">
+                        {tutorReply.answer}
+                      </p>
+                      {tutorReply.grounded_quote && (
+                        <div className="mt-2 rounded-lg bg-white/10 px-2.5 py-1.5 text-[11px] text-amber-200">
+                          Page evidence: “{tutorReply.grounded_quote}”
+                        </div>
+                      )}
+                      <div className="mt-2">
+                        <TrustSeal
+                          compact
+                          sharpness={lesson.sharpness}
+                          groundedQuote={tutorReply.grounded_quote || tutorReply.answer}
+                        />
+                      </div>
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={handleResumeLesson}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400 active:scale-95"
+                        >
+                          <Play className="h-3.5 w-3.5 fill-current" />
+                          {steps.length > 0 ? `Resume Step ${stepIdx + 1}/${steps.length}` : 'Resume Lesson'}
+                        </button>
+                        {voice.isSpeaking && (
+                          <span className="text-[10px] font-semibold text-emerald-200">
+                            {voice.activeTtsSource === 'sarvam' ? 'Speaking (Bulbul v3)...' : 'Speaking...'}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
+              ) : (
+                <>
+                  {/* Active Step Translucent Paper Card + Controls */}
+                  {activeStep && (
+                    <div className="mt-3 rounded-2xl border border-amber-400/40 bg-amber-500/12 p-3">
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <div className="text-xs font-extrabold text-amber-300">
+                          {stepIdx + 1}. {activeStep.label}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            voice.isSpeaking
+                              ? voice.stopSpeaking()
+                              : voice.speak(activeStep.narration)
+                          }
+                          className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold text-white hover:bg-white/25"
+                        >
+                          {voice.isSpeaking ? (
+                            <>
+                              <Square className="h-2.5 w-2.5 fill-current" />
+                              Stop
+                            </>
+                          ) : (
+                            <>
+                              <Play className="h-2.5 w-2.5 fill-current" />
+                              Speak
+                            </>
+                          )}
+                        </button>
+                      </div>
+                      <p className="text-[13px] font-medium leading-relaxed text-white">
+                        {activeStep.narration}
+                      </p>
+                      <div className="mt-2 rounded-lg bg-slate-950/50 px-2.5 py-1.5 text-[11px] font-semibold text-amber-100">
+                        Overlay note: {activeStep.card_text}
+                      </div>
+                    </div>
+                  )}
 
-              {/* Step Progress Dots + Prev/Next */}
-              {steps.length > 0 && (
-                <div className="mt-3 flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    disabled={stepIdx === 0}
-                    onClick={() => handleStepSelect(stepIdx - 1)}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white hover:bg-white/20 disabled:opacity-35"
-                    aria-label="Previous step"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-
-                  <div className="flex items-center gap-1.5">
-                    {steps.map((s, idx) => (
+                  {/* Step Progress Dots + Prev/Next */}
+                  {steps.length > 0 && (
+                    <div className="mt-3 flex items-center justify-between gap-2">
                       <button
-                        key={s.id || idx}
                         type="button"
-                        onClick={() => handleStepSelect(idx)}
-                        aria-label={`Go to step ${idx + 1}`}
-                        className={`h-2 rounded-full transition-all ${
-                          idx === stepIdx ? 'w-6 bg-amber-400' : 'w-2 bg-white/30 hover:bg-white/50'
-                        }`}
-                      />
-                    ))}
-                  </div>
+                        disabled={stepIdx === 0}
+                        onClick={() => handleStepSelect(stepIdx - 1)}
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white hover:bg-white/20 disabled:opacity-35"
+                        aria-label="Previous step"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </button>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      stepIdx < steps.length - 1 ? handleStepSelect(stepIdx + 1) : handleStepSelect(0)
-                    }
-                    className="flex h-9 items-center gap-1 rounded-full bg-white/15 px-3 text-xs font-bold text-white hover:bg-white/25"
-                  >
-                    {stepIdx < steps.length - 1 ? (
-                      <>
-                        <span>Next</span>
-                        <ChevronRight className="h-4 w-4" />
-                      </>
-                    ) : (
-                      <>
-                        <RotateCcw className="h-3.5 w-3.5" />
-                        <span>Replay</span>
-                      </>
-                    )}
-                  </button>
-                </div>
+                      <div className="flex items-center gap-1.5">
+                        {steps.map((s, idx) => (
+                          <button
+                            key={s.id || idx}
+                            type="button"
+                            onClick={() => handleStepSelect(idx)}
+                            aria-label={`Go to step ${idx + 1}`}
+                            className={`h-2 rounded-full transition-all ${
+                              idx === stepIdx ? 'w-6 bg-amber-400' : 'w-2 bg-white/30 hover:bg-white/50'
+                            }`}
+                          />
+                        ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          stepIdx < steps.length - 1 ? handleStepSelect(stepIdx + 1) : handleStepSelect(0)
+                        }
+                        className="flex h-9 items-center gap-1 rounded-full bg-white/15 px-3 text-xs font-bold text-white hover:bg-white/25"
+                      >
+                        {stepIdx < steps.length - 1 ? (
+                          <>
+                            <span>Next</span>
+                            <ChevronRight className="h-4 w-4" />
+                          </>
+                        ) : (
+                          <>
+                            <RotateCcw className="h-3.5 w-3.5" />
+                            <span>Replay</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  )}
+                </>
               )}
             </section>
 

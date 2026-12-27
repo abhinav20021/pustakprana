@@ -1,8 +1,6 @@
 import { useState } from 'react';
-import { Mic, MicOff, Send, Loader2, Play, X, Sparkles, Volume2, VolumeX, Globe2, SlidersHorizontal } from 'lucide-react';
+import { Mic, MicOff, Send, Loader2, X, Volume2, VolumeX, Globe2, SlidersHorizontal } from 'lucide-react';
 import { AskTutorResponse, VoiceLangPref, VoiceStage } from '../types/pustak';
-import { AbstentionCard } from './AbstentionCard';
-import { TrustSeal } from './TrustSeal';
 
 interface VoiceTutorDockProps {
   isSpeaking: boolean;
@@ -63,7 +61,6 @@ export function VoiceTutorDock({
   sarvamAvailable,
   voiceLang,
   sliderSummary,
-  pageSharpness,
   transcript,
   speechError,
   thinking,
@@ -73,9 +70,7 @@ export function VoiceTutorDock({
   onInterruptAndAsk,
   onStopListening,
   onSubmitQuestion,
-  onResumeLesson,
   onToggleMute,
-  onDismissReply,
 }: VoiceTutorDockProps) {
   const [typedOpen, setTypedOpen] = useState(false);
   const [typedText, setTypedText] = useState('');
@@ -96,11 +91,11 @@ export function VoiceTutorDock({
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 flex justify-center pointer-events-none px-3 pb-safe">
       <div className="w-full max-w-lg pointer-events-auto space-y-2">
-        {/* Live Voice Pipeline Status Cards */}
-        {(isListening || showTranscribing || showReadingPage || showSpeakingPill || speechError || tutorReply) && (
+        {/* Live Voice Pipeline Status Pills (Final Answer renders cleanly inline inside lesson card) */}
+        {(isListening || showTranscribing || showReadingPage || showSpeakingPill || speechError) && (
           <div className="space-y-2">
             {isListening && (
-              <div className="ar-glass rounded-2xl p-3.5 text-white shadow-2xl border-rose-400/50">
+              <div className="rounded-2xl border border-rose-400/55 bg-slate-950/95 backdrop-blur-xl p-3.5 text-white shadow-2xl">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-xs font-bold text-rose-300">
                     <span className="h-2.5 w-2.5 rounded-full bg-rose-500 animate-ping" />
@@ -124,7 +119,7 @@ export function VoiceTutorDock({
             )}
 
             {showTranscribing && (
-              <div className="ar-glass rounded-2xl p-3.5 text-white shadow-2xl border-sky-400/45">
+              <div className="rounded-2xl border border-sky-400/50 bg-slate-950/95 backdrop-blur-xl p-3.5 text-white shadow-2xl">
                 <div className="flex items-center gap-2.5 text-xs font-bold text-sky-200">
                   <Loader2 className="h-4 w-4 animate-spin text-sky-300" />
                   <span>Transcribing (Saaras v3)...</span>
@@ -133,7 +128,7 @@ export function VoiceTutorDock({
             )}
 
             {showReadingPage && (
-              <div className="ar-glass rounded-2xl p-3.5 text-white shadow-2xl border-amber-400/45">
+              <div className="rounded-2xl border border-amber-400/50 bg-slate-950/95 backdrop-blur-xl p-3.5 text-white shadow-2xl">
                 <div className="flex items-center gap-2.5 text-xs font-bold text-amber-200">
                   <Loader2 className="h-4 w-4 animate-spin text-amber-400" />
                   <span>
@@ -146,7 +141,7 @@ export function VoiceTutorDock({
 
             {showSpeakingPill && !tutorReply && (
               <div className="flex justify-center">
-                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-slate-950/85 px-3.5 py-1.5 text-[11px] font-bold text-emerald-200 backdrop-blur-md shadow-lg">
+                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-slate-950/92 px-3.5 py-1.5 text-[11px] font-bold text-emerald-200 backdrop-blur-md shadow-lg">
                   <WaveformBars />
                   <span>
                     {activeTtsSource === 'sarvam' ? 'Speaking (Bulbul v3)...' : `Speaking (${voiceLabel})...`}
@@ -156,7 +151,7 @@ export function VoiceTutorDock({
             )}
 
             {speechError && !isListening && (
-              <div className="rounded-2xl border border-amber-400/50 bg-amber-950/90 px-3.5 py-2.5 text-xs text-amber-100 backdrop-blur-md flex items-center justify-between gap-2">
+              <div className="rounded-2xl border border-amber-400/50 bg-amber-950/95 px-3.5 py-2.5 text-xs text-amber-100 backdrop-blur-md flex items-center justify-between gap-2">
                 <span>{speechError}</span>
                 <button
                   type="button"
@@ -167,74 +162,12 @@ export function VoiceTutorDock({
                 </button>
               </div>
             )}
-
-            {tutorReply && !thinking && !isListening && !showTranscribing && (
-              tutorReply.abstained ? (
-                <AbstentionCard
-                  compact
-                  title="Off-Page / Unclear Question"
-                  reason={tutorReply.abstention_reason}
-                  onDismiss={onResumeLesson}
-                />
-              ) : (
-                <div className="ar-glass rounded-2xl p-3.5 text-white shadow-2xl border-emerald-400/45">
-                  <div className="flex items-start justify-between gap-2 mb-1.5">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
-                      <Sparkles className="h-3.5 w-3.5" />
-                      <span>
-                        {tutorReply.voice_source === 'sarvam'
-                          ? 'Sarvam • Bulbul v3 Answer'
-                          : 'Patram Tutor Answer'}
-                      </span>
-                      {isSpeaking && <WaveformBars />}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={onDismissReply}
-                      aria-label="Close answer"
-                      className="text-slate-400 hover:text-white"
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
-                  </div>
-                  {lastQuestion && (
-                    <p className="text-[11px] text-slate-300 italic mb-1">Q: “{lastQuestion}”</p>
-                  )}
-                  <p className="text-[13px] leading-relaxed text-white font-medium">{tutorReply.answer}</p>
-                  {tutorReply.grounded_quote && (
-                    <div className="mt-2 rounded-lg bg-white/10 px-2.5 py-1.5 text-[11px] text-amber-200">
-                      Page evidence: “{tutorReply.grounded_quote}”
-                    </div>
-                  )}
-                  <TrustSeal
-                    compact
-                    sharpness={pageSharpness}
-                    groundedQuote={tutorReply.grounded_quote || tutorReply.answer}
-                  />
-                  <div className="mt-2.5 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={onResumeLesson}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-400"
-                    >
-                      <Play className="h-3.5 w-3.5 fill-current" />
-                      Resume Lesson
-                    </button>
-                    {isSpeaking && (
-                      <span className="text-[10px] font-semibold text-emerald-200">
-                        {activeTtsSource === 'sarvam' ? 'Speaking (Bulbul v3)...' : 'Speaking...'}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              )
-            )}
           </div>
         )}
 
         {/* Typed fallback drawer */}
         {typedOpen && (
-          <div className="ar-glass rounded-2xl p-3 shadow-2xl space-y-2">
+          <div className="rounded-2xl border border-white/20 bg-slate-950/95 backdrop-blur-xl p-3 shadow-2xl space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wide text-amber-300">
                 Ask About This Page
