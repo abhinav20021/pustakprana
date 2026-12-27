@@ -334,6 +334,8 @@ export function LivingLessonOverlay({
                 <AnimatedDiagram
                   builtinKind={lesson.builtin_diagram}
                   mermaidCode={lesson.mermaid_diagram}
+                  steps={steps}
+                  isCycle={/cycle|circulation|loop/i.test(lesson.title || '')}
                   activeNode={activeStep?.highlight_node}
                   onSelectNode={handleSelectDiagramNode}
                 />

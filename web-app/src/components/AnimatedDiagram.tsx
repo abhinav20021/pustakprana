@@ -1,9 +1,10 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import mermaid from 'mermaid';
-import { BuiltinDiagramKind } from '../types/pustak';
+import { BuiltinDiagramKind, LessonStep } from '../types/pustak';
 
 mermaid.initialize({
   startOnLoad: false,
+  suppressErrorRendering: true,
   theme: 'dark',
   securityLevel: 'loose',
   fontFamily: 'Plus Jakarta Sans, sans-serif',
@@ -22,8 +23,173 @@ mermaid.initialize({
 interface AnimatedDiagramProps {
   builtinKind?: BuiltinDiagramKind;
   mermaidCode?: string;
+  steps?: LessonStep[];
+  isCycle?: boolean;
   activeNode?: string;
   onSelectNode?: (nodeKey: string) => void;
+}
+
+const DIAGRAM_HEADER_RE =
+  /^(flowchart|graph|sequenceDiagram|stateDiagram|stateDiagram-v2|classDiagram|erDiagram|mindmap|pie|timeline)\b/i;
+
+/**
+ * Cleans common LLM/Patram Mermaid quirks so diagrams render reliably:
+ * - unescapes literal `\n` and strips markdown code fences
+ * - wraps unquoted `[label (with parens)]` in double quotes
+ * - ensures a valid flowchart header exists
+ * - highlights the active step node when present
+ */
+function sanitizeMermaid(raw: string, activeNode?: string): string {
+  let code = raw
+    .replace(/^```(?:mermaid)?\s*/i, '')
+    .replace(/```\s*$/, '')
+    .replace(/\\n/g, '\n')
+    .replace(/\r\n/g, '\n')
+    .trim();
+
+  if (!code) return '';
+
+  // Replace unicode arrows sometimes emitted by VLMs
+  code = code.replace(/[→➜⟶]/g, '-->').replace(/[—–]/g, '-');
+
+  const lines = code
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  if (lines.length === 0) return '';
+
+  let header = lines[0];
+  let bodyLines = lines.slice(1);
+  if (!DIAGRAM_HEADER_RE.test(header)) {
+    header = 'flowchart LR';
+    bodyLines = lines;
+  }
+
+  const isFlow = /^(flowchart|graph)\b/i.test(header);
+  if (isFlow) {
+    // Normalize single-line chains separated by semicolons into separate lines
+    bodyLines = bodyLines.flatMap((line) =>
+      line
+        .split(';')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    );
+
+    // Ensure every unquoted rectangular node label ID[text] is safely double-quoted
+    bodyLines = bodyLines.map((line) =>
+      line.replace(/(\b[A-Za-z0-9_]+)\[([^\[\]\n"]+)\]/g, (_match, id, label) => {
+        const cleanLabel = String(label).replace(/"/g, "'").trim();
+        return `${id}["${cleanLabel}"]`;
+      })
+    );
+
+    // Quote unquoted edge labels after arrows (-->|text|) so parentheses/slashes never break Mermaid
+    bodyLines = bodyLines.map((line) =>
+      line.replace(/(--?>|==>|-.->|---)\s*\|([^|\n"]+)\|/g, (_match, arrow, label) => {
+        const cleanLabel = String(label).replace(/"/g, "'").trim();
+        return `${arrow}|"${cleanLabel}"|`;
+      })
+    );
+  }
+
+  const result = [header, ...bodyLines];
+
+  // Highlight active node using Mermaid's native style directive when safe
+  if (isFlow && activeNode && /^[A-Za-z][A-Za-z0-9_-]*$/.test(activeNode)) {
+    const joined = bodyLines.join('\n');
+    const idExists = new RegExp(`\\b${activeNode}\\b`).test(joined);
+    if (idExists) {
+      result.push(
+        `style ${activeNode} fill:#78350f,stroke:#fbbf24,stroke-width:3px,color:#fef3c7`
+      );
+    }
+  }
+
+  return result.join('\n');
+}
+
+function StepsFlowDiagram({
+  steps,
+  isCycle,
+  activeNode,
+  onSelectNode,
+}: {
+  steps: LessonStep[];
+  isCycle?: boolean;
+  activeNode?: string;
+  onSelectNode?: (nodeKey: string) => void;
+}) {
+  const visible = steps.slice(0, 6);
+  const cols = visible.length <= 3 ? visible.length : 3;
+
+  return (
+    <div className="space-y-2 py-1">
+      <div
+        className="grid gap-2 items-stretch"
+        style={{ gridTemplateColumns: `repeat(${Math.max(1, cols)}, minmax(0, 1fr))` }}
+      >
+        {visible.map((step, idx) => {
+          const nodeKey = step.highlight_node || `S${idx + 1}`;
+          const active = activeNode ? nodeKey === activeNode : idx === 0;
+          const isLastInRow = (idx + 1) % cols === 0 || idx === visible.length - 1;
+
+          return (
+            <div key={step.id || idx} className="relative flex items-center">
+              <button
+                type="button"
+                onClick={() => onSelectNode?.(nodeKey)}
+                className={`w-full h-full rounded-xl border px-2.5 py-2.5 text-center transition-all cursor-pointer active:scale-95 ${
+                  active
+                    ? 'border-amber-400 bg-amber-950/75 text-amber-50 shadow-[0_0_16px_rgba(251,191,36,0.4)]'
+                    : 'border-slate-600/80 bg-slate-900/85 text-slate-200 hover:border-sky-400/70'
+                }`}
+              >
+                <span
+                  className={`mx-auto mb-1 flex h-5 w-5 items-center justify-center rounded-full font-mono text-[10px] font-extrabold ${
+                    active ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-sky-300 border border-slate-600'
+                  }`}
+                >
+                  {nodeKey.length <= 2 ? nodeKey : idx + 1}
+                </span>
+                <div className="text-[11px] font-bold leading-snug line-clamp-2">
+                  {step.label}
+                </div>
+              </button>
+
+              {!isLastInRow && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-2.5 top-1/2 -translate-y-1/2 z-10 flex items-center"
+                >
+                  <svg width="16" height="14" viewBox="0 0 16 14" fill="none">
+                    <path
+                      d="M1 7H12"
+                      stroke="#38bdf8"
+                      strokeWidth="2.2"
+                      strokeDasharray="4 3"
+                      className="animate-flow-dash"
+                    />
+                    <path d="M9 3L14 7L9 11" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {isCycle && visible.length >= 2 && (
+        <div className="flex items-center justify-center gap-2 pt-0.5 text-[10px] font-semibold text-sky-300/90">
+          <svg width="110" height="14" viewBox="0 0 110 14" fill="none" aria-hidden="true">
+            <path d="M8 7L104 7" stroke="#38bdf8" strokeWidth="2" strokeDasharray="5 4" className="animate-flow-dash" />
+            <path d="M12 3L6 7L12 11" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span>Continuous cycle</span>
+        </div>
+      )}
+    </div>
+  );
 }
 
 function OhmsLawSvg({ activeNode, onSelectNode }: { activeNode?: string; onSelectNode?: (n: string) => void }) {
@@ -270,36 +436,55 @@ function DoubleCirculationSvg({ activeNode, onSelectNode }: { activeNode?: strin
   );
 }
 
-export function AnimatedDiagram({ builtinKind, mermaidCode, activeNode, onSelectNode }: AnimatedDiagramProps) {
+export function AnimatedDiagram({
+  builtinKind,
+  mermaidCode,
+  steps = [],
+  isCycle,
+  activeNode,
+  onSelectNode,
+}: AnimatedDiagramProps) {
   const reactId = useId().replace(/:/g, '');
   const [renderedSvg, setRenderedSvg] = useState<string>('');
   const [mermaidErr, setMermaidErr] = useState(false);
 
+  const sanitizedMermaid = useMemo(
+    () => (mermaidCode ? sanitizeMermaid(mermaidCode, activeNode) : ''),
+    [mermaidCode, activeNode]
+  );
+
   useEffect(() => {
-    if (builtinKind || !mermaidCode) return;
+    if (builtinKind || !sanitizedMermaid) {
+      setRenderedSvg('');
+      setMermaidErr(false);
+      return;
+    }
     let cancelled = false;
     setMermaidErr(false);
+    const renderId = `pustak-${reactId}-${Date.now()}`;
 
     (async () => {
       try {
-        const cleanCode = mermaidCode.replace(/\\n/g, '\n').trim();
-        const { svg } = await mermaid.render(`pustak-${reactId}-${Date.now()}`, cleanCode);
+        const { svg } = await mermaid.render(renderId, sanitizedMermaid);
+        if (!svg || /syntax error in text/i.test(svg)) {
+          throw new Error('Invalid mermaid SVG');
+        }
         if (!cancelled) setRenderedSvg(svg);
       } catch {
-        if (!cancelled) setMermaidErr(true);
+        // Remove any orphaned temp container left by Mermaid
+        document.getElementById(renderId)?.remove();
+        document.getElementById(`d${renderId}`)?.remove();
+        if (!cancelled) {
+          setRenderedSvg('');
+          setMermaidErr(true);
+        }
       }
     })();
 
     return () => {
       cancelled = true;
     };
-  }, [builtinKind, mermaidCode, reactId]);
-
-  // Highlight active node inside rendered Mermaid SVG when live Patram returns Mermaid
-  const decoratedMermaid = (() => {
-    if (!renderedSvg || !activeNode) return renderedSvg;
-    return renderedSvg;
-  })();
+  }, [builtinKind, sanitizedMermaid, reactId]);
 
   if (builtinKind === 'ohms-law') {
     return <OhmsLawSvg activeNode={activeNode} onSelectNode={onSelectNode} />;
@@ -309,10 +494,23 @@ export function AnimatedDiagram({ builtinKind, mermaidCode, activeNode, onSelect
     return <DoubleCirculationSvg activeNode={activeNode} onSelectNode={onSelectNode} />;
   }
 
-  if (mermaidErr || !mermaidCode) {
+  // Always render an interactive visual diagram — fall back to StepsFlowDiagram if Mermaid failed or was omitted
+  if (mermaidErr || !sanitizedMermaid || !renderedSvg) {
+    if (steps.length > 0) {
+      return (
+        <StepsFlowDiagram
+          steps={steps}
+          isCycle={isCycle}
+          activeNode={activeNode}
+          onSelectNode={onSelectNode}
+        />
+      );
+    }
+
     return (
       <div className="rounded-xl border border-white/15 bg-slate-900/70 p-3 text-center text-xs text-slate-300">
-        Interactive diagram generated from scanned page. Active node: <span className="font-bold text-amber-300">{activeNode || 'Step 1'}</span>
+        Interactive concept ready. Active node:{' '}
+        <span className="font-bold text-amber-300">{activeNode || 'Step 1'}</span>
       </div>
     );
   }
@@ -320,7 +518,7 @@ export function AnimatedDiagram({ builtinKind, mermaidCode, activeNode, onSelect
   return (
     <div
       className="w-full overflow-x-auto [&_svg]:max-w-full [&_svg]:h-auto [&_svg]:mx-auto rounded-xl bg-slate-950/35 p-2"
-      dangerouslySetInnerHTML={{ __html: decoratedMermaid }}
+      dangerouslySetInnerHTML={{ __html: renderedSvg }}
     />
   );
 }
